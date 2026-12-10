@@ -1,7 +1,7 @@
 # Playbook: FAC-03 - Success After Failure
 
 ## Metadata
-* **Alert Rule:** `FAC-03 - Success After Failure`
+* **Alert Rule:** `GIOS Fortigate Potential Successful Bruteforce Attack`
 * **SIEM / Source:** Energy Logserver / FortiAuthenticator (`FortiAuthenticator` group)
 * **Trigger Condition:** 5 `FAC-03 - Login Failure` alerts followed by 1 `FAC-03 - Login Success` alert within **60 minutes** for the same `match_body.user`
 * **Severity:** Medium – High (escalate to **High/Critical** if the target is a privileged or admin account)

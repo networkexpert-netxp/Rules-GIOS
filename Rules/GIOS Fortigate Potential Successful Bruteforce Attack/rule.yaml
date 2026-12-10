@@ -1,7 +1,7 @@
 # Energy Logserver SIEM Alert Rule (ElastAlert-based)
 # Exported/Reconstructed from GUI configuration: FAC-03 - Success After Failure
 
-name: "FAC-03 - Success After Failure"
+name: "GIOS Fortigate Potential Successful Bruteforce Attack"
 type: chain
 index: "alert"
 group: "FortiAuthenticator"
