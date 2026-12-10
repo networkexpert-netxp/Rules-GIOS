@@ -1,0 +1,43 @@
+# Energy Logserver SIEM Alert Rule (ElastAlert-based)
+# Exported/Reconstructed from GUI configuration: FAC-03 - Success After Failure
+
+name: "FAC-03 - Success After Failure"
+type: chain
+index: "alert"
+group: "FortiAuthenticator"
+roles:
+  - "admin"
+
+# Alerting & Notification
+alert: []
+generate_kibana_discover_url: false
+
+# Risk Scoring
+risk_key: null
+multiple_risks_aggregation: "max"
+risk_boost: 100
+
+# Chain Correlation Logic (Evaluated in strict order)
+timeframe:
+  minutes: 60
+
+chain_rules:
+  - rule_name: "FAC-03 - Login Failure"
+    num_matches: 5
+    order: 1
+  - rule_name: "FAC-03 - Login Success"
+    num_matches: 1
+    order: 2
+
+enable_alert_body_correlation: true
+correlate_fields:
+  - "match_body.user"
+
+# Custom Settings
+realert:
+  minutes: 0
+
+# Playbooks
+playbooks_enabled: true
+sort_by_significance: false
+playbooks: []
